@@ -18,11 +18,11 @@ class ComplexConv2d(nn.Module):
     Output: (B, C_out, H_out, W_out, 2)
     """
 
-    def __init__(self, in_c, out_c, k, s=1, p=0, bias=False):
+    def __init__(self, in_c, out_c, k, s=1, p=0, bias=False, dilation=1):
         super().__init__()
 
-        self.r = nn.Conv2d(in_c, out_c, k, s, p, bias=bias)
-        self.i = nn.Conv2d(in_c, out_c, k, s, p, bias=bias)
+        self.r = nn.Conv2d(in_c, out_c, k, s, p, bias=bias, dilation=dilation)
+        self.i = nn.Conv2d(in_c, out_c, k, s, p, bias=bias, dilation=dilation)
 
     def forward(self, x):
         # x: (B, C, H, W, 2)
