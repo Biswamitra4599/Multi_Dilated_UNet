@@ -1,0 +1,63 @@
+Complex Valued Models::
+
+K-Space Multicoil:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12343 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_kspace_nil.py
+
+I-Space Multicoil:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12346 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_ispace_nil.py
+
+K-Space FFT RSS:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12349 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/complex_kspace_ft_rss_nil.py
+
+I-Space RSS:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12353 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/complex_ispace_rss_nil.py
+
+
+
+K-Space Multicoil WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12243 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_kspace_nil_without_batch_norm.py
+
+I-Space Multicoil WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12246 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_ispace_nil_without_batch_norm.py
+
+K-Space FFT RSS WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12249 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/complex_kspace_ft_rss_nil_without_batch_norm.py
+
+I-Space RSS WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12253 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/complex_ispace_rss_nil_without_batch_norm.py
+
+
+
+# Single GUP run
+CUDA_VISIBLE_DEVICES=1 /home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=1 --master_port=12353 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/complex_ispace_rss_nil.py
+CUDA_VISIBLE_DEVICES=1 /home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=1 --master_port=12346 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_ispace_nil.py
+
+#########################################################
+#########################################################
+Real Valued Models:
+
+K-Space Multicoil:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11343 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_ks_mc_rv.py
+
+I-Space Multicoil:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11346 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_is_mc_rv.py
+
+K-Space FFT RSS:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11349 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_ks_fft_rss_rv.py
+
+I-Space RSS:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11353 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_is_rss_rv.py
+
+
+
+K-Space Multicoil WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11243 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_ks_mc_rv_without_batch_norm.py
+
+I-Space Multicoil WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11246 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_is_mc_rv_without_batch_norm.py
+
+K-Space FFT RSS WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=11249 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_ks_fft_rss_rv_without_batch_norm.py
+
+I-Space RSS WT Batch Norm:
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12253 /home/biswamitra/health/EA_Unet/EDA/Real_NN_code/nil_is_rss_rv_without_batch_norm.py
