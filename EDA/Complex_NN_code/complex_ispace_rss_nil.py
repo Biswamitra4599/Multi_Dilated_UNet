@@ -26,7 +26,7 @@ from torchmetrics.image import PeakSignalNoiseRatio, StructuralSimilarityIndexMe
 from fastmri.data.subsample import EquiSpacedMaskFunc
 
 # ← CHANGED: import from updated package
-from complex_layer_nipun.complex_layers import (
+from complex_layer.complex_layers import (
     ComplexConv2d,
     ComplexTransposeConv2d,
     EfficientComplexBatchNorm2d,

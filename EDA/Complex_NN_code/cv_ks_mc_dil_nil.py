@@ -282,6 +282,7 @@ def reduce_scalar(value, device):
 # 3. MAIN DDP TRAINING LOOP
 # ==========================================
 def main(seed_value=42):
+    # DDP Specific Initialization
     dist.init_process_group(backend="nccl")
     rank = dist.get_rank()
     world_size = dist.get_world_size()
@@ -289,31 +290,27 @@ def main(seed_value=42):
     torch.cuda.set_device(local_rank)
     device = torch.device(f"cuda:{local_rank}")
 
+    ## Hyperparameters
     num_epochs = 50
     batch_size = 6
     learning_rate = 2e-4
     patience = 5
-    max_grad_norm = 1.0                                                    
+    max_grad_norm = 1.0
 
-    # train_dir = "/home/biswamitra/health/knee_data/train/deconstructed_train/"
-    # val_dir = "/home/biswamitra/health/knee_data/val/deconstructed_val/"
-
-    # saved_model_path = f"/home/biswamitra/health/knee_data/EDA/saved_model/complex_kspace_multicoil_{seed_value}.pth"
-    # saved_model_dir = os.path.dirname(saved_model_path)
-    # metrics_path = os.path.join(saved_model_dir, f"stats/complex_kspace_multicoil_{seed_value}_metrics.json")
-    # os.makedirs(saved_model_dir, exist_ok=True)
-
-    train_dir = "/home/biswamitra/health/knee_data/train/deconstructed_train/"
-    val_dir = "/home/biswamitra/health/knee_data/val/deconstructed_val/"
-
-    saved_model_path = f"/home/biswamitra/health/EA_Unet/U-Net-Training-Repo-main/EDA/Complex_NN_code/saved_model/complex_kspace_multicoil_{seed_value}.pth"
-    saved_model_dir = os.path.dirname(saved_model_path)
-
-    metrics_path = os.path.join(saved_model_dir, f"stats/complex_kspace_multicoil_{seed_value}_metrics.json")
+    # Data directories (update these paths as needed)
+    train_dir ="/home/biswamitra/nasmount/demo_path/train_path" #"/home/biswamitra/health/knee_data/train/deconstructed_train/"
+    val_dir ="/home/biswamitra/nasmount/demo_path/val_path" #"/home/biswamitra/health/knee_data/val/deconstructed_val/"
+    
+    version = "v1"
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    saved_model_dir = os.path.join(current_folder, "saved_models")
+    saved_model_path = os.path.join(saved_model_dir, f"complex_kspace_multicoil_{seed_value}_{version}.pth")
+    metrics_dir = os.path.join(current_folder, "metrics")
+    metrics_path = os.path.join(metrics_dir, f"complex_kspace_multicoil_{seed_value}_{version}_metrics.json")
 
     # Create both directories safely
     os.makedirs(saved_model_dir, exist_ok=True)
-    os.makedirs(os.path.dirname(metrics_path), exist_ok=True)
+    os.makedirs(metrics_dir, exist_ok=True)
 
     train_files = sorted(glob.glob(os.path.join(train_dir, "*.npy")))
     val_files = sorted(glob.glob(os.path.join(val_dir, "*.npy")))

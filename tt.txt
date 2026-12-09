@@ -1,7 +1,7 @@
 Complex Valued Models::
 
 K-Space Multicoil:
-/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12343 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_kspace_nil.py
+/home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12343 /home/biswamitra/health/U_Net_nil_Code_Dilated/EDA/Complex_NN_code/cv_ks_mc_dil_nil.py
 
 I-Space Multicoil:
 /home/biswamitra/health/yash/miniconda3/envs/biswa_env/bin/python -m torch.distributed.run --nproc_per_node=2 --master_port=12346 /home/biswamitra/health/EA_Unet/EDA/Complex_NN_code/multicoil_ispace_nil.py
